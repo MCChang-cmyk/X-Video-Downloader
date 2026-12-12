@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paste a public X or Twitter post link to preview and download its video as an MP4.">
+  <title>ClipDock — X Video Downloader</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">▶</span>ClipDock</a>
+      <a class="help" href="#guide">How it works</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="film" aria-hidden="true"><span>▶</span></div>
+      <h1 id="title">X Video <span>Downloader</span></h1>
+      <p class="subtitle">Paste a public X or Twitter post link to preview and download its video as an MP4.</p>
+      <div class="panel">
+        <form id="lookup">
+          <label for="post">Post link</label>
+          <div class="form-row">
+            <div class="field">
+              <input id="post" type="url" maxlength="2048" placeholder="https://x.com/username/status/…" autocomplete="off" spellcheck="false" required aria-describedby="hint status">
+              <button class="paste" type="button">Paste</button>
+            </div>
+            <button class="primary submit" type="submit">Find video</button>
+          </div>
+          <p id="hint" class="hint">Supports public posts from x.com and twitter.com.</p>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+        <div id="results" hidden></div>
+      </div>
+    </section>
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">How to download a video</h2>
+      <div class="guide-grid">
+        <article><h3>Copy the post link</h3><p>Open the post on X, select Share, then select Copy link.</p></article>
+        <article><h3>Paste the link</h3><p>Paste the link above and select Find video.</p></article>
+        <article><h3>Download the video</h3><p>Preview the video, choose a resolution, and download the MP4.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>ClipDock</span><span>Only download videos you have permission to save.</span></footer>
+</body>
+</html>

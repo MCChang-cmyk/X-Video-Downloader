@@ -1,0 +1,54 @@
+import { createServer } from 'node:http';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import { readFile } from 'node:fs/promises';
+import { handleApi } from './video.js';
+
+const assets = new Map([
+  ['/', ['index.html', 'text/html']],
+  ['/style.css', ['style.css', 'text/css']],
+  ['/app.js', ['app.js', 'text/javascript']]
+]);
+
+const server = createServer(async (req, res) => {
+  const controller = new AbortController();
+  res.on('close', () => controller.abort());
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    const asset = assets.get(url.pathname);
+    let response;
+    if (req.method !== 'GET') {
+      response = new Response('Method not allowed', { status: 405, headers: { Allow: 'GET' } });
+    } else if (asset) {
+      const [file, type] = asset;
+      const body = await readFile(new URL('./public/' + file, import.meta.url));
+      response = new Response(body, { headers: { 'Content-Type': type + '; charset=utf-8' } });
+    } else {
+      response = await handleApi(url, controller.signal);
+    }
+    if (res.destroyed) {
+      await response.body?.cancel();
+      return;
+    }
+    res.writeHead(response.status, {
+      ...Object.fromEntries(response.headers),
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'self'; img-src https://pbs.twimg.com; media-src https://video.twimg.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    });
+    if (response.body) await pipeline(Readable.fromWeb(response.body), res);
+    else res.end();
+  } catch (error) {
+    if (controller.signal.aborted || res.headersSent) {
+      res.destroy();
+      return;
+    }
+    console.error(error);
+    res.writeHead(500).end('Internal server error');
+  }
+});
+
+const host = process.env.HOST || '127.0.0.1';
+server.listen(Number(process.env.PORT || 3000), host, () => {
+  console.log('ClipDock http://' + host + ':' + server.address().port);
+});
