@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "clipdock",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["fetch_redirect_error"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  }
+}

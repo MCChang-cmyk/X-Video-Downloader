@@ -4,13 +4,34 @@ Preview and download MP4 videos from public X or Twitter posts. Paste a post lin
 
 ## Run locally
 
-ClipDock requires Node.js 22 or later and has no npm dependencies.
+ClipDock requires Node.js 22 or later and has no runtime npm dependencies.
 
 ```sh
 npm start
 ```
 
 Open http://127.0.0.1:3000. To deploy on a Node.js host, set `HOST=0.0.0.0` and the platform's `PORT`, and serve the site over HTTPS. The host needs outbound access to `api.fxtwitter.com` and `video.twimg.com`.
+
+## Deploy to Cloudflare Workers
+
+The Worker shares the Node.js video API and streams MP4 downloads. Cloudflare
+serves the files in `public/` as static assets. Only `/api/*` goes directly
+to the Worker.
+
+```sh
+npm ci
+npm run dev:worker
+```
+
+For a public deployment, sign in with Wrangler using a Cloudflare account
+on Workers Free, then deploy:
+
+```sh
+npx wrangler login
+npm run deploy
+```
+
+Wrangler prints the public `workers.dev` URL after deployment.
 
 ## Video source
 
