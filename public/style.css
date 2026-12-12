@@ -47,6 +47,8 @@ button:disabled { cursor: wait; opacity: .7; }
 video { display: block; width: 100%; max-height: 25rem; background: #10131a; border-radius: .7rem; }
 .choices { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .85rem; }
 .download { font-size: .9rem; max-width: 100%; white-space: normal; }
+.another { display: block; margin: 1.25rem auto 0; padding: .7rem 1rem; background: #2b3544; color: #e4ebf3; white-space: normal; }
+.another:hover { background: #39465a; }
 .guide { margin: clamp(3rem, 8vw, 5rem) 0 3.8rem; scroll-margin-top: 1.5rem; }
 .guide h2 { font-size: 1.55rem; text-align: center; margin: 0 0 1.35rem; }
 .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }

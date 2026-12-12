@@ -46,17 +46,28 @@ function render(post) {
     clip.append(heading, preview, choices);
     results.append(clip);
   });
+  const another = element('button', 'Download Another Video');
+  another.type = 'button';
+  another.className = 'another';
+  another.addEventListener('click', () => {
+    form.reset();
+    clearResults();
+    input.focus();
+  });
+  results.append(another);
   results.hidden = false;
 }
 
-input.addEventListener('input', () => {
+function clearResults() {
   lookup?.abort();
   lookup = undefined;
   submit.disabled = false;
   announce('');
   results.hidden = true;
   results.replaceChildren();
-});
+}
+
+input.addEventListener('input', clearResults);
 
 paste.addEventListener('click', async () => {
   try {
