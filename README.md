@@ -1,10 +1,12 @@
-# ClipDock
+# X Video Downloader
+
+[Open X Video Downloader](https://clipdock.clipdock.workers.dev/)
 
 Preview and download MP4 videos from public X or Twitter posts. Paste a post link and choose from the available resolutions.
 
 ## Run locally
 
-ClipDock requires Node.js 22 or later and has no runtime npm dependencies.
+X Video Downloader requires Node.js 22 or later and has no runtime npm dependencies.
 
 ```sh
 npm start
@@ -35,4 +37,4 @@ Wrangler prints the public `workers.dev` URL after deployment.
 
 ## Video source
 
-ClipDock sends the public post ID to FxTwitter and streams downloadable MP4s from the X media CDN. Available resolutions depend on the source. Animated clips are supported when X provides them as MP4s. The site shows an error if the post is unavailable, has no downloadable MP4, or the video source cannot be reached.
+X Video Downloader sends the public post ID to FxTwitter and streams downloadable MP4s from the X media CDN. Available resolutions depend on the source. Animated clips are supported when X provides them as MP4s. The site shows an error if the post is unavailable, has no downloadable MP4, or the video source cannot be reached.

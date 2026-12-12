@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://clipdock.clipdock.workers.dev/sitemap.xml

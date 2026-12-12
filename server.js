@@ -7,7 +7,9 @@ import { handleApi } from './video.js';
 const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/style.css', ['style.css', 'text/css']],
-  ['/app.js', ['app.js', 'text/javascript']]
+  ['/app.js', ['app.js', 'text/javascript']],
+  ['/robots.txt', ['robots.txt', 'text/plain']],
+  ['/sitemap.xml', ['sitemap.xml', 'application/xml']]
 ]);
 
 const server = createServer(async (req, res) => {
@@ -50,5 +52,5 @@ const server = createServer(async (req, res) => {
 
 const host = process.env.HOST || '127.0.0.1';
 server.listen(Number(process.env.PORT || 3000), host, () => {
-  console.log('ClipDock http://' + host + ':' + server.address().port);
+  console.log('X Video Downloader http://' + host + ':' + server.address().port);
 });

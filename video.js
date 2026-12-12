@@ -37,7 +37,7 @@ function trustedMedia(input, hostname) {
 
 async function lookup(id, signal) {
   const response = await fetch('https://api.fxtwitter.com/status/' + id, {
-    headers: { Accept: 'application/json', 'User-Agent': 'ClipDock/1.0' },
+    headers: { Accept: 'application/json', 'User-Agent': 'XVideoDownloader/1.0' },
     redirect: 'error',
     signal: AbortSignal.any([signal, AbortSignal.timeout(12000)])
   });
