@@ -1,6 +1,6 @@
 # X Video Downloader
 
-[Open X Video Downloader](https://clipdock.clipdock.workers.dev/)
+[Open X Video Downloader](https://x-video-downloader.clipdock.workers.dev/)
 
 Preview and download MP4 videos from public X or Twitter posts. Paste a post link and choose from the available resolutions.
 
@@ -38,3 +38,7 @@ Wrangler prints the public `workers.dev` URL after deployment.
 ## Video source
 
 X Video Downloader sends the public post ID to FxTwitter and streams downloadable MP4s from the X media CDN. Available resolutions depend on the source. Animated clips are supported when X provides them as MP4s. The site shows an error if the post is unavailable, has no downloadable MP4, or the video source cannot be reached.
+
+The previous `clipdock.clipdock.workers.dev` address is served by a separate
+redirect Worker. Its deployment command is
+`npm run deploy -- --config wrangler.redirect.jsonc`.

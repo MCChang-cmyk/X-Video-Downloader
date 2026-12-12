@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "clipdock",
+  "name": "x-video-downloader",
   "main": "worker.js",
   "compatibility_date": "2026-12-12",
   "compatibility_flags": ["fetch_redirect_error"],
