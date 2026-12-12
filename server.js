@@ -36,7 +36,7 @@ const server = createServer(async (req, res) => {
       ...Object.fromEntries(response.headers),
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
-      'Content-Security-Policy': "default-src 'self'; img-src https://pbs.twimg.com; media-src https://video.twimg.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+      'Content-Security-Policy': "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; img-src https://pbs.twimg.com; media-src https://video.twimg.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     });
     if (response.body) await pipeline(Readable.fromWeb(response.body), res);
     else res.end();
