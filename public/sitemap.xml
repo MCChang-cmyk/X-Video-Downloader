@@ -1,6 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://x-video-downloader.clipdock.workers.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://x-video-downloader.clipdock.workers.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://x-video-downloader.clipdock.workers.dev/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://x-video-downloader.clipdock.workers.dev/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://x-video-downloader.clipdock.workers.dev/ja/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://x-video-downloader.clipdock.workers.dev/id/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://x-video-downloader.clipdock.workers.dev/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://x-video-downloader.clipdock.workers.dev/" />
+  </url>
+  <url>
+    <loc>https://x-video-downloader.clipdock.workers.dev/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://x-video-downloader.clipdock.workers.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://x-video-downloader.clipdock.workers.dev/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://x-video-downloader.clipdock.workers.dev/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://x-video-downloader.clipdock.workers.dev/ja/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://x-video-downloader.clipdock.workers.dev/id/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://x-video-downloader.clipdock.workers.dev/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://x-video-downloader.clipdock.workers.dev/" />
+  </url>
+  <url>
+    <loc>https://x-video-downloader.clipdock.workers.dev/pt-br/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://x-video-downloader.clipdock.workers.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://x-video-downloader.clipdock.workers.dev/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://x-video-downloader.clipdock.workers.dev/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://x-video-downloader.clipdock.workers.dev/ja/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://x-video-downloader.clipdock.workers.dev/id/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://x-video-downloader.clipdock.workers.dev/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://x-video-downloader.clipdock.workers.dev/" />
+  </url>
+  <url>
+    <loc>https://x-video-downloader.clipdock.workers.dev/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://x-video-downloader.clipdock.workers.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://x-video-downloader.clipdock.workers.dev/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://x-video-downloader.clipdock.workers.dev/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://x-video-downloader.clipdock.workers.dev/ja/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://x-video-downloader.clipdock.workers.dev/id/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://x-video-downloader.clipdock.workers.dev/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://x-video-downloader.clipdock.workers.dev/" />
+  </url>
+  <url>
+    <loc>https://x-video-downloader.clipdock.workers.dev/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://x-video-downloader.clipdock.workers.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://x-video-downloader.clipdock.workers.dev/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://x-video-downloader.clipdock.workers.dev/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://x-video-downloader.clipdock.workers.dev/ja/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://x-video-downloader.clipdock.workers.dev/id/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://x-video-downloader.clipdock.workers.dev/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://x-video-downloader.clipdock.workers.dev/" />
+  </url>
+  <url>
+    <loc>https://x-video-downloader.clipdock.workers.dev/zh-tw/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://x-video-downloader.clipdock.workers.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://x-video-downloader.clipdock.workers.dev/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://x-video-downloader.clipdock.workers.dev/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://x-video-downloader.clipdock.workers.dev/ja/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://x-video-downloader.clipdock.workers.dev/id/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://x-video-downloader.clipdock.workers.dev/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://x-video-downloader.clipdock.workers.dev/" />
   </url>
 </urlset>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-TW" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="免費下載 X（Twitter）公開貼文中的影片。貼上貼文連結即可預覽影片、選擇解析度並儲存為 MP4，免登入、免安裝。">
+  <title>X（Twitter）影片下載器｜免費線上下載推特影片 MP4</title>
+  <link rel="canonical" href="https://x-video-downloader.clipdock.workers.dev/zh-tw/">
+  <link rel="alternate" hreflang="en" href="https://x-video-downloader.clipdock.workers.dev/">
+  <link rel="alternate" hreflang="es" href="https://x-video-downloader.clipdock.workers.dev/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://x-video-downloader.clipdock.workers.dev/pt-br/">
+  <link rel="alternate" hreflang="ja" href="https://x-video-downloader.clipdock.workers.dev/ja/">
+  <link rel="alternate" hreflang="id" href="https://x-video-downloader.clipdock.workers.dev/id/">
+  <link rel="alternate" hreflang="zh-TW" href="https://x-video-downloader.clipdock.workers.dev/zh-tw/">
+  <link rel="alternate" hreflang="x-default" href="https://x-video-downloader.clipdock.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://x-video-downloader.clipdock.workers.dev/zh-tw/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:title" content="X（Twitter）影片下載器｜免費線上下載推特影片 MP4">
+  <meta property="og:description" content="免費下載 X（Twitter）公開貼文中的影片。貼上貼文連結即可預覽影片、選擇解析度並儲存為 MP4，免登入、免安裝。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="X（Twitter）影片下載器｜免費線上下載推特影片 MP4">
+  <meta name="twitter:description" content="免費下載 X（Twitter）公開貼文中的影片。貼上貼文連結即可預覽影片、選擇解析度並儲存為 MP4，免登入、免安裝。">
+  <meta property="og:site_name" content="X Video Downloader">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n/zh-TW.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body itemscope itemtype="https://schema.org/WebSite">
+  <link itemprop="url" href="https://x-video-downloader.clipdock.workers.dev/">
+  <meta itemprop="inLanguage" content="zh-TW">
+  <meta itemprop="name" content="X Video Downloader">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/zh-tw/"><span class="mark" aria-hidden="true">▶</span>X Video Downloader</a>
+      <a class="help" href="#guide">使用教學</a>
+      <details class="languages">
+        <summary aria-label="語言 · 繁體中文">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+          <span>繁體中文</span><b>繁中</b> ▾
+        </summary>
+        <nav aria-label="語言"><a lang="en" hreflang="en" href="/">English</a>
+<a lang="es" hreflang="es" href="/es/">Español</a>
+<a lang="pt-BR" hreflang="pt-BR" href="/pt-br/">Português (Brasil)</a>
+<a lang="ja" hreflang="ja" href="/ja/">日本語</a>
+<a lang="id" hreflang="id" href="/id/">Bahasa Indonesia</a>
+<a lang="zh-TW" hreflang="zh-TW" href="/zh-tw/" aria-current="page">繁體中文</a></nav>
+      </details>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="film" aria-hidden="true"><span>▶</span></div>
+      <h1 id="title">X（Twitter）<span>影片下載器</span></h1>
+      <p class="subtitle">貼上 X（Twitter）公開貼文的連結，即可預覽影片、選擇解析度並儲存為 MP4。無須登入。</p>
+      <div class="panel">
+        <form id="lookup">
+          <label for="post">X（Twitter）貼文連結</label>
+          <div class="form-row">
+            <div class="field">
+              <input id="post" data-empty="請輸入貼文連結。" data-invalid="請輸入有效的網址。" type="url" maxlength="2048" placeholder="https://x.com/帳號/status/…" autocomplete="off" spellcheck="false" required aria-describedby="hint status">
+              <button class="paste" type="button">貼上</button>
+            </div>
+            <button class="primary submit" type="submit">取得影片</button>
+          </div>
+          <p id="hint" class="hint">請使用單篇貼文的連結。 <a href="#download-policy">查看下載規範</a></p>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+        <div id="results" hidden></div>
+      </div>
+    </section>
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">如何下載 X（Twitter）影片？</h2>
+      <div class="guide-grid">
+        <article><h3>複製貼文連結</h3><p>開啟含有影片的貼文，點選「分享」，再選擇「複製連結」。</p></article>
+        <article><h3>貼上連結</h3><p>將連結貼到上方輸入欄，點選「取得影片」。</p></article>
+        <article><h3>選擇解析度</h3><p>預覽影片後，點選所需解析度的「下載 MP4」。想下載其他貼文的影片，請點選「下載其他影片」。</p></article>
+      </div>
+    </section>
+    <section class="guide faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常見問題</h2>
+      <details>
+        <summary>支援哪些連結？</summary>
+        <p>請貼上 x.com 或 twitter.com 的公開影片貼文完整網址。目前不支援個人檔案、搜尋結果或動態消息頁面的連結。</p>
+      </details>
+      <details>
+        <summary>需要帳號或安裝 App 嗎？</summary>
+        <p>不用。直接透過手機或電腦的瀏覽器就能免費使用，無須登入即可查詢公開貼文。</p>
+      </details>
+      <details>
+        <summary>為什麼只有一種解析度？</summary>
+        <p>可選的解析度取決於來源提供的 MP4 版本。如果來源只提供一種版本，就只會顯示一個下載選項。</p>
+      </details>
+      <details>
+        <summary>下載的檔案是什麼格式？</summary>
+        <p>影片會儲存為 MP4。若 X 以 MP4 格式提供動圖，下載後也會是 MP4 檔案。</p>
+      </details>
+      <details>
+        <summary>為什麼找不到影片？</summary>
+        <p>請確認原貼文已公開且含有影片，再重新複製連結。私人貼文、已刪除的貼文，或沒有提供 MP4 版本的影片都無法下載。</p>
+      </details>
+    </section>
+    <section id="download-policy" class="guide" aria-labelledby="download-policy-title">
+      <h2 id="download-policy-title">下載規範</h2>
+      <article>
+        <p>請只下載你擁有或已獲准下載的影片。即使貼文已公開，也請遵守內容提供者的下載限制。若對方禁止下載，或你不確定是否已獲授權，請回到原貼文觀看影片。</p>
+      </article>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>X Video Downloader</span>
+    <nav class="footer-links" aria-label="使用說明">
+      <a href="#faq">常見問題</a>
+      <a href="#download-policy">下載規範</a>
+    </nav>
+    <nav class="footer-languages" aria-label="語言">
+      <strong>語言</strong>
+      <ul><li><a lang="en" hreflang="en" href="/">English</a></li>
+<li><a lang="es" hreflang="es" href="/es/">Español</a></li>
+<li><a lang="pt-BR" hreflang="pt-BR" href="/pt-br/">Português (Brasil)</a></li>
+<li><a lang="ja" hreflang="ja" href="/ja/">日本語</a></li>
+<li><a lang="id" hreflang="id" href="/id/">Bahasa Indonesia</a></li>
+<li><a lang="zh-TW" hreflang="zh-TW" href="/zh-tw/" aria-current="page">繁體中文</a></li></ul>
+    </nav>
+  </footer>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6d8a2a62b01348219fd74fbf5def54e3"}'></script>
+</body>
+</html>

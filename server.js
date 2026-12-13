@@ -4,8 +4,12 @@ import { pipeline } from 'node:stream/promises';
 import { readFile } from 'node:fs/promises';
 import { handleApi } from './video.js';
 
+import { locales } from './src/i18n/config.js';
+
 const assets = new Map([
-  ['/', ['index.html', 'text/html']],
+  ...locales.map(({ path }) => [path, [path.slice(1) + 'index.html', 'text/html']]),
+  ...locales.map(({ locale }) => ['/i18n/' + locale + '.js', ['i18n/' + locale + '.js', 'text/javascript']]),
+  ['/language.js', ['language.js', 'text/javascript']],
   ['/style.css', ['style.css', 'text/css']],
   ['/app.js', ['app.js', 'text/javascript']],
   ['/robots.txt', ['robots.txt', 'text/plain']],
@@ -21,6 +25,8 @@ const server = createServer(async (req, res) => {
     let response;
     if (req.method !== 'GET') {
       response = new Response('Method not allowed', { status: 405, headers: { Allow: 'GET' } });
+    } else if (locales.some(({ path }) => path === url.pathname + '/')) {
+      response = new Response(null, { status: 308, headers: { Location: url.pathname + '/' + url.search } });
     } else if (asset) {
       const [file, type] = asset;
       const body = await readFile(new URL('./public/' + file, import.meta.url));

@@ -1,10 +1,12 @@
+import errors from './src/errors.js';
 const postHosts = new Set(['x.com', 'www.x.com', 'mobile.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitter.com']);
 const idPattern = /^[1-9][0-9]{0,19}$/;
 const sourceHeaders = { Accept: 'application/json', 'User-Agent': 'XVideoDownloader/1.0' };
 
 class ApiError extends Error {
-  constructor(status, message) {
-    super(message);
+  constructor(status, code) {
+    super(errors.en[code]);
+    this.code = code;
     this.status = status;
   }
 }
@@ -15,12 +17,12 @@ function postId(input) {
     if (!input || input.length > 2048) throw new Error();
     url = new URL(input);
   } catch {
-    throw new ApiError(400, 'Enter the full link to an X or Twitter post.');
+    throw new ApiError(400, 'INVALID_LINK');
   }
   const match = /^\/(?:[\w]{1,15}\/status|i\/web\/status)\/([1-9][0-9]{0,19})(?:\/(?:video|photo)\/[1-9][0-9]*)?\/?$/.exec(url.pathname);
   if (!['https:', 'http:'].includes(url.protocol) || !postHosts.has(url.hostname) ||
       url.username || url.password || url.port || !match) {
-    throw new ApiError(400, 'Enter the full link to an X or Twitter post.');
+    throw new ApiError(400, 'INVALID_LINK');
   }
   return match[1];
 }
@@ -48,15 +50,15 @@ async function lookupAlternate(id, signal) {
   const response = await fetchPost('https://api.vxtwitter.com/i/status/' + id, signal);
   if ([401, 403, 404, 410].includes(response.status)) {
     await response.body?.cancel();
-    throw new ApiError(404, 'Our video sources could not retrieve this post. Open the original post on X to check its availability.');
+    throw new ApiError(404, 'UNAVAILABLE');
   }
   if (!response.ok) {
     await response.body?.cancel();
-    throw new ApiError(502, 'The video source is temporarily unavailable. Please try again later.');
+    throw new ApiError(502, 'BUSY');
   }
   const post = await response.json();
   if (String(post?.tweetID) !== id) {
-    throw new ApiError(404, 'Our video sources could not retrieve this post. Open the original post on X to check its availability.');
+    throw new ApiError(404, 'UNAVAILABLE');
   }
   return {
     text: post.text,
@@ -84,7 +86,7 @@ async function lookupPrimary(id, signal) {
   }
   if ([401, 403, 410].includes(response.status)) {
     await response.body?.cancel();
-    throw new ApiError(404, 'The video source reported that this post is restricted or unavailable.');
+    throw new ApiError(404, 'RESTRICTED');
   }
   if ([404, 408, 429].includes(response.status) || response.status >= 500) {
     await response.body?.cancel();
@@ -92,7 +94,7 @@ async function lookupPrimary(id, signal) {
   }
   if (!response.ok) {
     await response.body?.cancel();
-    throw new ApiError(502, 'The video source is temporarily unavailable. Please try again later.');
+    throw new ApiError(502, 'BUSY');
   }
   let tweet;
   try {
@@ -101,7 +103,7 @@ async function lookupPrimary(id, signal) {
     signal.throwIfAborted();
     return null;
   }
-  if (!tweet) throw new ApiError(404, 'The video source could not retrieve this post.');
+  if (!tweet) throw new ApiError(404, 'MISSING');
   return tweet;
 }
 
@@ -109,7 +111,7 @@ async function lookup(id, signal, expectedSource) {
   const primary = await lookupPrimary(id, signal);
   signal.throwIfAborted();
   if (!primary && expectedSource === 'fx') {
-    throw new ApiError(409, 'The source for this video changed. Find videos for the post again.');
+    throw new ApiError(409, 'CHANGED');
   }
   const source = primary && expectedSource !== 'vx' ? 'fx' : 'vx';
   const tweet = source === 'fx' ? primary : await lookupAlternate(id, signal);
@@ -127,21 +129,21 @@ async function lookup(id, signal, expectedSource) {
     const variants = [...formats.values()].sort((a, b) => b.width * b.height - a.width * a.height || a.url.localeCompare(b.url));
     return variants.length ? [{ index, thumbnail: trustedMedia(video.thumbnail_url, 'pbs.twimg.com'), variants }] : [];
   });
-  if (!videos.length) throw new ApiError(422, 'This post has no downloadable MP4 videos.');
+  if (!videos.length) throw new ApiError(422, 'NO_MP4');
   return { title: tweet.text || '', author: tweet.author?.screen_name || '', videos, source };
 }
 
 async function download(id, clip, variant, expectedSource, signal) {
   const { videos } = await lookup(id, signal, expectedSource);
   const selected = videos.find(video => video.index === clip)?.variants[variant];
-  if (!selected) throw new ApiError(404, 'This video version is unavailable. Find videos for the post again.');
+  if (!selected) throw new ApiError(404, 'VERSION');
   const upstream = await fetch(selected.url, {
     redirect: 'error',
     signal: AbortSignal.any([signal, AbortSignal.timeout(180000)])
   });
   if (!upstream.ok || !upstream.body || !/^(?:video\/mp4|application\/octet-stream)(?:;|$)/i.test(upstream.headers.get('content-type') || '')) {
     await upstream.body?.cancel();
-    throw new ApiError(502, 'Could not download the video. Please try again later.');
+    throw new ApiError(502, 'DOWNLOAD');
   }
   const headers = new Headers({
     'Content-Type': 'video/mp4',
@@ -179,10 +181,12 @@ export async function handleApi(url, signal) {
       const source = url.searchParams.get('source') === 'vx' ? 'vx' : 'fx';
       return await download(match[1], Number(match[2]), Number(match[3]), source, signal);
     }
-    return json({ error: 'Page not found.' }, 404);
+    throw new ApiError(404, 'NOT_FOUND');
   } catch (error) {
-    if (error instanceof ApiError) return json({ error: error.message }, error.status);
-    const message = error.name === 'TimeoutError' ? 'The video source timed out. Please try again.' : 'Could not connect to the video source. Please try again later.';
-    return json({ error: message }, 502);
+    const code = error instanceof ApiError ? error.code :
+      error.name === 'TimeoutError' ? 'TIMEOUT' : 'CONNECTION';
+    const lang = url.searchParams.get('lang');
+    const message = Object.hasOwn(errors, lang) ? errors[lang][code] : errors.en[code];
+    return json({ error: message, code }, error instanceof ApiError ? error.status : 502);
   }
 }

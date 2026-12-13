@@ -5,6 +5,12 @@ const submit = document.querySelector('.submit');
 const status = document.querySelector('#status');
 const results = document.querySelector('#results');
 let lookup;
+let currentPost;
+const locale = document.documentElement.lang;
+input.addEventListener('invalid', () => {
+  input.setCustomValidity(input.value ? input.dataset.invalid : input.dataset.empty);
+});
+input.addEventListener('input', () => input.setCustomValidity(''));
 
 function announce(message, error = false) {
   status.textContent = message;
@@ -18,14 +24,14 @@ function element(tag, text) {
 }
 
 function render(post) {
-  const title = element('h2', post.author ? '@' + post.author : 'Post videos');
+  const title = element('h2', post.author ? '@' + post.author : messages.videos);
   const summary = element('p', post.title);
   summary.className = 'post-text';
   results.replaceChildren(title, summary);
   post.videos.forEach((item, index) => {
     const clip = element('div');
     clip.className = 'clip';
-    const heading = element('h3', post.videos.length > 1 ? 'Video ' + (index + 1) : 'Video preview');
+    const heading = element('h3', post.videos.length > 1 ? messages.clip.replace('{n}', index + 1) : messages.preview);
     const preview = element('video');
     preview.controls = true;
     preview.playsInline = true;
@@ -37,16 +43,19 @@ function render(post) {
     choices.className = 'choices';
     item.formats.forEach(({ width, height, download }) => {
       const quality = width && height ? ' · ' + width + ' × ' + height : '';
-      const link = element('a', 'Download MP4' + quality);
+      const link = element('a', messages.download + quality);
       link.className = 'download';
-      link.href = download;
+      const target = new URL(download, location.origin);
+      if (target.origin !== location.origin || !target.pathname.startsWith('/api/download/')) return;
+      if (locale !== 'en') target.searchParams.set('lang', locale);
+      link.href = target.href;
       link.download = '';
       choices.append(link);
     });
     clip.append(heading, preview, choices);
     results.append(clip);
   });
-  const another = element('button', 'Download Another Video');
+  const another = element('button', messages.another);
   another.type = 'button';
   another.className = 'another';
   another.addEventListener('click', () => {
@@ -55,10 +64,13 @@ function render(post) {
     input.focus();
   });
   results.append(another);
+  currentPost = post;
   results.hidden = false;
+  announce(post.videos.length === 1 ? messages.one : messages.many.replace('{n}', post.videos.length));
 }
 
 function clearResults() {
+  currentPost = undefined;
   lookup?.abort();
   lookup = undefined;
   submit.disabled = false;
@@ -73,13 +85,13 @@ paste.addEventListener('click', async () => {
   try {
     const value = (await navigator.clipboard.readText()).trim();
     if (!value) {
-      announce('Your clipboard is empty.');
+      announce(messages.clipboard);
       return;
     }
     input.value = value;
     input.dispatchEvent(new Event('input'));
   } catch {
-    announce('Clipboard access is unavailable. Paste the link directly into the field.');
+    announce(messages.denied);
   } finally {
     input.focus();
   }
@@ -87,25 +99,25 @@ paste.addEventListener('click', async () => {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  currentPost = undefined;
   lookup?.abort();
   const controller = new AbortController();
   lookup = controller;
   submit.disabled = true;
   results.hidden = true;
   results.replaceChildren();
-  announce('Finding videos…');
+  announce(messages.loading);
   try {
     const response = await fetch('/api/video?' + new URLSearchParams({ url: input.value.trim() }), { signal: controller.signal });
     const post = await response.json();
     if (controller.signal.aborted) return;
     if (!response.ok) {
-      announce(post.error || 'Could not find videos. Please try again.', true);
+      announce(messages.errors[post.code] || messages.failed, true);
       return;
     }
     render(post);
-    announce(post.videos.length === 1 ? 'Found 1 downloadable video.' : 'Found ' + post.videos.length + ' downloadable videos.');
   } catch {
-    if (!controller.signal.aborted) announce('Could not connect. Please try again.', true);
+    if (!controller.signal.aborted) announce(messages.network, true);
   } finally {
     if (lookup === controller) {
       lookup = undefined;
@@ -113,3 +125,52 @@ form.addEventListener('submit', async event => {
     }
   }
 });
+
+const menu = document.querySelector('.languages');
+const questions = [...document.querySelectorAll('.faq details')];
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+document.querySelectorAll('.languages a, .footer-languages a').forEach(link => {
+  const target = new URL(link.href);
+  target.search = location.search;
+  target.hash = location.hash;
+  target.searchParams.delete('lang');
+  if (link.lang === 'en') target.searchParams.set('lang', 'en');
+  link.href = target.href;
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    target.hash = location.hash;
+    link.href = target.href;
+    menu.open = false;
+    try { localStorage.setItem('locale', link.lang); } catch {}
+    if (link.lang === locale) {
+      event.preventDefault();
+      return;
+    }
+    try {
+      sessionStorage.setItem('languageSwitch', JSON.stringify({
+        to: link.lang, time: Date.now(), input: input.value, post: currentPost,
+        open: questions.map(item => item.open)
+      }));
+    } catch {}
+  });
+});
+
+try {
+  const state = JSON.parse(sessionStorage.getItem('languageSwitch'));
+  sessionStorage.removeItem('languageSwitch');
+  if (state?.to === locale && Date.now() - state.time < 30000) {
+    input.value = state.input;
+    questions.forEach((item, i) => { item.open = state.open[i]; });
+    if (state.post) render(state.post);
+  }
+} catch {
+  // Storage can be disabled or full. Language links still work.
+}

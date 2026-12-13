@@ -42,3 +42,27 @@ X Video Downloader looks up the post ID with FxTwitter. The service tries VXTwit
 The previous `clipdock.clipdock.workers.dev` address is served by a separate
 redirect Worker. Its deployment command is
 `npm run deploy -- --config wrangler.redirect.jsonc`.
+
+## Languages and search
+
+Edit `src/index.template.html` and `src/i18n/<locale>.json`. Register a new
+locale in `src/i18n/config.js` with its native name and Open Graph locale.
+Regional fallback matches both language and script, so zh-Hant and zh-HK use zh-TW while zh-Hans skips it.
+Keep the English key set and preserve the `{n}` placeholder for video counts.
+Run `npm test` and commit the generated HTML, `public/i18n`, sitemap and
+`src/errors.js` with the source changes. Build also runs before start,
+dev:worker and deploy. Rebuild after editing translations during development.
+
+Only the English root detects preferences. Explicit locale paths always win.
+The selector stores the locale locally and transfers form data, completed
+results and open FAQ items through session storage for one navigation
+(30-second validity). The English link uses a transient lang=en parameter.
+With scripts disabled, all six pages and language links remain available.
+
+Before release, run `npm run deploy -- --dry-run`. Check header, menu,
+buttons and video results at 320, 375, 430, 768 and 1440 CSS pixels.
+Verify a permitted public post and MP4 download against live sources.
+After deployment, check /sitemap.xml in Search Console and compare clicks,
+impressions and queries by page and country. Use Cloudflare Web Analytics
+paths for page views. Locale paths represent displayed language, not browser
+preferences. No download events or browser language tracking are added.

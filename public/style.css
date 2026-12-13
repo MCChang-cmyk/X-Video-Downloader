@@ -68,3 +68,57 @@ article p { line-height: 1.65; margin: 0; color: var(--muted); }
   .form-row { flex-direction: column; }
   .guide-grid { grid-template-columns: 1fr; }
 }
+
+.header-inner { gap: 1rem; }
+.help { margin-inline-start: auto; }
+.languages { position: relative; font-size: .9rem; z-index: 2; }
+.languages summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center;
+  gap: .4rem; min-height: 44px; color: var(--muted);
+}
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary:hover, .languages[open] summary { color: var(--accent); }
+.languages b { display: none; }
+.languages nav {
+  position: absolute; inset-inline-end: 0; top: 100%; min-width: 13rem;
+  background: #1a202b; border: 1px solid #374354; padding: .35rem;
+  border-radius: .85rem; box-shadow: 0 12px 32px #080a0f80;
+}
+.languages a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .7rem; min-height: 44px; border-radius: .5rem; text-decoration: none;
+}
+.languages a:hover { background: #2b3544; }
+.languages [aria-current] { color: var(--accent); }
+.languages [aria-current]::after { content: '✓'; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
+h1:lang(ja), h1:lang(zh) { letter-spacing: -.025em; line-height: 1.3; }
+h1 span { display: inline-block; max-width: 100%; }
+@media (max-width: 39rem) {
+  .header-inner { gap: .4rem; }
+  .help { display: none; }
+  .languages summary { font-size: .85rem; }
+}
+@media (max-width: 27rem) {
+  .languages:lang(pt-BR) span, .languages:lang(id) span { display: none; }
+  .languages:lang(pt-BR) b, .languages:lang(id) b { display: inline; }
+}
+@media (max-width: 22rem) {
+  .brand { font-size: .875rem; }
+  .languages svg { display: none; }
+}
+
+.footer-languages {
+  flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center;
+  gap: .25rem 1.5rem; border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .5rem;
+}
+.footer-languages strong { color: #e4ebf3; }
+.footer-languages ul {
+  list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem;
+}
+.footer-languages a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.footer-languages a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.footer-languages [aria-current] { color: var(--accent); font-weight: 700; }
+@media (max-width: 39rem) {
+  .footer-languages ul { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 .5rem; }
+}
