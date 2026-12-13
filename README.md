@@ -12,7 +12,7 @@ X Video Downloader requires Node.js 22 or later and has no runtime npm dependenc
 npm start
 ```
 
-Open http://127.0.0.1:3000. To deploy on a Node.js host, set `HOST=0.0.0.0` and the platform's `PORT`, and serve the site over HTTPS. The host needs outbound access to `api.fxtwitter.com` and `video.twimg.com`.
+Open http://127.0.0.1:3000. To deploy on a Node.js host, set `HOST=0.0.0.0` and the platform's `PORT`, and serve the site over HTTPS. The host needs outbound access to `api.fxtwitter.com`, `api.vxtwitter.com`, and `video.twimg.com`.
 
 ## Deploy to Cloudflare Workers
 
@@ -37,7 +37,7 @@ Wrangler prints the public `workers.dev` URL after deployment.
 
 ## Video source
 
-X Video Downloader sends the public post ID to FxTwitter and streams downloadable MP4s from the X media CDN. Available resolutions depend on the source. Animated clips are supported when X provides them as MP4s. The site shows an error if the post is unavailable, has no downloadable MP4, or the video source cannot be reached.
+X Video Downloader looks up the post ID with FxTwitter. If FxTwitter reports that a post was not found, the service tries VXTwitter. Downloadable MP4s are streamed from the X media CDN. Available resolutions depend on the source. Animated clips are supported when X provides them as MP4s. The site shows an error if the post is unavailable, has no downloadable MP4, or the video source cannot be reached.
 
 The previous `clipdock.clipdock.workers.dev` address is served by a separate
 redirect Worker. Its deployment command is

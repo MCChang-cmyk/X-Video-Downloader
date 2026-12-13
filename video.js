@@ -1,5 +1,6 @@
 const postHosts = new Set(['x.com', 'www.x.com', 'mobile.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitter.com']);
 const idPattern = /^[1-9][0-9]{0,19}$/;
+const sourceHeaders = { Accept: 'application/json', 'User-Agent': 'XVideoDownloader/1.0' };
 
 class ApiError extends Error {
   constructor(status, message) {
@@ -35,22 +36,64 @@ function trustedMedia(input, hostname) {
   }
 }
 
-async function lookup(id, signal) {
-  const response = await fetch('https://api.fxtwitter.com/status/' + id, {
-    headers: { Accept: 'application/json', 'User-Agent': 'XVideoDownloader/1.0' },
+async function fetchPost(url, signal) {
+  return fetch(url, {
+    headers: sourceHeaders,
     redirect: 'error',
     signal: AbortSignal.any([signal, AbortSignal.timeout(12000)])
   });
+}
+
+async function lookupAlternate(id, signal) {
+  const response = await fetchPost('https://api.vxtwitter.com/i/status/' + id, signal);
   if ([401, 403, 404, 410].includes(response.status)) {
     await response.body?.cancel();
-    throw new ApiError(404, 'This public post could not be found. Check that the original post is still available.');
+    throw new ApiError(404, 'Our video sources could not retrieve this post. Open the original post on X to check its availability.');
   }
   if (!response.ok) {
     await response.body?.cancel();
     throw new ApiError(502, 'The video source is temporarily unavailable. Please try again later.');
   }
-  const { tweet } = await response.json();
-  if (!tweet) throw new ApiError(404, 'This public post could not be found.');
+  const post = await response.json();
+  if (String(post?.tweetID) !== id) {
+    throw new ApiError(404, 'Our video sources could not retrieve this post. Open the original post on X to check its availability.');
+  }
+  return {
+    text: post.text,
+    author: { screen_name: post.user_screen_name },
+    media: {
+      videos: (Array.isArray(post.media_extended) ? post.media_extended : [])
+        .filter(media => media?.type === 'video' || media?.type === 'gif')
+        .map(media => ({
+          url: media.url,
+          thumbnail_url: media.thumbnail_url,
+          width: media.size?.width,
+          height: media.size?.height
+        }))
+    }
+  };
+}
+
+async function lookup(id, signal) {
+  const response = await fetchPost('https://api.fxtwitter.com/status/' + id, signal);
+  if ([401, 403, 410].includes(response.status)) {
+    await response.body?.cancel();
+    throw new ApiError(404, 'The video source reported that this post is restricted or unavailable.');
+  }
+  if (!response.ok && response.status !== 404) {
+    await response.body?.cancel();
+    throw new ApiError(502, 'The video source is temporarily unavailable. Please try again later.');
+  }
+  let tweet;
+  let source = 'fx';
+  if (response.status === 404) {
+    await response.body?.cancel();
+    tweet = await lookupAlternate(id, signal);
+    source = 'vx';
+  } else {
+    ({ tweet } = await response.json());
+  }
+  if (!tweet) throw new ApiError(404, 'The video source could not retrieve this post.');
   const sources = tweet.media?.videos?.length ? tweet.media.videos : tweet.quote?.media?.videos;
   const videos = (sources ?? []).slice(0, 4).flatMap((video, index) => {
     const formats = new Map();
@@ -66,11 +109,14 @@ async function lookup(id, signal) {
     return variants.length ? [{ index, thumbnail: trustedMedia(video.thumbnail_url, 'pbs.twimg.com'), variants }] : [];
   });
   if (!videos.length) throw new ApiError(422, 'This post has no downloadable MP4 videos.');
-  return { title: tweet.text || '', author: tweet.author?.screen_name || '', videos };
+  return { title: tweet.text || '', author: tweet.author?.screen_name || '', videos, source };
 }
 
-async function download(id, clip, variant, signal) {
-  const { videos } = await lookup(id, signal);
+async function download(id, clip, variant, expectedSource, signal) {
+  const { videos, source } = await lookup(id, signal);
+  if (source !== expectedSource) {
+    throw new ApiError(409, 'The source for this video changed. Find videos for the post again.');
+  }
   const selected = videos.find(video => video.index === clip)?.variants[variant];
   if (!selected) throw new ApiError(404, 'This video version is unavailable. Find videos for the post again.');
   const upstream = await fetch(selected.url, {
@@ -99,7 +145,7 @@ export async function handleApi(url, signal) {
   try {
     if (url.pathname === '/api/video') {
       const id = postId(url.searchParams.get('url'));
-      const { videos, ...post } = await lookup(id, signal);
+      const { videos, source, ...post } = await lookup(id, signal);
       return json({
         ...post,
         videos: videos.map(({ index, thumbnail, variants }) => ({
@@ -107,13 +153,16 @@ export async function handleApi(url, signal) {
           preview: variants[0].url,
           formats: variants.map(({ width, height }, variant) => ({
             width, height,
-            download: '/api/download/' + id + '/' + index + '/' + variant
+            download: '/api/download/' + id + '/' + index + '/' + variant + (source === 'vx' ? '?source=vx' : '')
           }))
         }))
       });
     }
     const match = /^\/api\/download\/([^/]+)\/([0-3])\/(0|[1-9][0-9]?)$/.exec(url.pathname);
-    if (match && idPattern.test(match[1])) return await download(match[1], Number(match[2]), Number(match[3]), signal);
+    if (match && idPattern.test(match[1])) {
+      const source = url.searchParams.get('source') === 'vx' ? 'vx' : 'fx';
+      return await download(match[1], Number(match[2]), Number(match[3]), source, signal);
+    }
     return json({ error: 'Page not found.' }, 404);
   } catch (error) {
     if (error instanceof ApiError) return json({ error: error.message }, error.status);
