@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Paste a public X or Twitter post link to preview and download its video as an MP4.">
-  <title>X Video Downloader – Download Twitter Videos as MP4</title>
+  <meta name="description" content="Download videos from public X and Twitter posts as MP4. Paste the post link, preview the video, and choose an available resolution. Free to use.">
+  <title>X Video Downloader – Save Twitter Videos as MP4</title>
   <link rel="canonical" href="https://x-video-downloader.clipdock.workers.dev/">
   <meta property="og:site_name" content="X Video Downloader">
   <link rel="stylesheet" href="/style.css">
@@ -23,10 +23,10 @@
     <section class="hero" aria-labelledby="title">
       <div class="film" aria-hidden="true"><span>▶</span></div>
       <h1 id="title">X Video <span>Downloader</span></h1>
-      <p class="subtitle">Paste a public X or Twitter post link to preview and download its video as an MP4.</p>
+      <p class="subtitle">Preview videos from public X or Twitter posts and save them as MP4 in the available resolutions. No account needed.</p>
       <div class="panel">
         <form id="lookup">
-          <label for="post">Post link</label>
+          <label for="post">X or Twitter post link</label>
           <div class="form-row">
             <div class="field">
               <input id="post" type="url" maxlength="2048" placeholder="https://x.com/username/status/…" autocomplete="off" spellcheck="false" required aria-describedby="hint status">
@@ -34,19 +34,42 @@
             </div>
             <button class="primary submit" type="submit">Find video</button>
           </div>
-          <p id="hint" class="hint">Supports public posts from x.com and twitter.com. <a href="#download-policy">Check download permissions.</a></p>
+          <p id="hint" class="hint">Use the link to an individual post. <a href="#download-policy">Check download permissions.</a></p>
           <p id="status" role="status" aria-live="polite"></p>
         </form>
         <div id="results" hidden></div>
       </div>
     </section>
     <section class="guide" id="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">How to download a video</h2>
+      <h2 id="guide-title">How to download a video from X</h2>
       <div class="guide-grid">
-        <article><h3>Copy the post link</h3><p>Open the post on X, select Share, then select Copy link.</p></article>
+        <article><h3>Copy the post link</h3><p>Open the post that contains the video. Select Share, then Copy link.</p></article>
         <article><h3>Paste the link</h3><p>Paste the link above and select Find video.</p></article>
-        <article><h3>Download the video</h3><p>Preview the video, choose a resolution, and download the MP4.</p></article>
+        <article><h3>Choose a resolution</h3><p>Preview the video and select a Download MP4 option. To start over, select Download Another Video.</p></article>
       </div>
+    </section>
+    <section class="guide faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details>
+        <summary>Which links work?</summary>
+        <p>Paste the full URL of a public video post from x.com or twitter.com. Profile, search, and timeline links are unsupported.</p>
+      </details>
+      <details>
+        <summary>Do I need an account or app?</summary>
+        <p>The tool is free and runs in your browser on a phone or computer. You can look up public posts without signing in.</p>
+      </details>
+      <details>
+        <summary>Why do I see only one resolution?</summary>
+        <p>Download options depend on the MP4 versions available from the source. If the source provides only one version, you will see one download option.</p>
+      </details>
+      <details>
+        <summary>Which file format will I get?</summary>
+        <p>Downloads are MP4 files. An animated clip that X provides as an MP4 will also save as an MP4.</p>
+      </details>
+      <details>
+        <summary>Why can’t the tool find a video?</summary>
+        <p>Open the original post to check that it is public and contains a video, then copy its link again. Private posts, deleted posts, and posts without an available MP4 cannot be downloaded here.</p>
+      </details>
     </section>
     <section id="download-policy" class="guide" aria-labelledby="download-policy-title">
       <h2 id="download-policy-title">Download policy</h2>
@@ -55,7 +78,13 @@
       </article>
     </section>
   </main>
-  <footer class="shell footer"><span>X Video Downloader</span><a href="#download-policy">Download policy</a></footer>
+  <footer class="shell footer">
+    <span>X Video Downloader</span>
+    <nav class="footer-links" aria-label="Support">
+      <a href="#faq">FAQ</a>
+      <a href="#download-policy">Download policy</a>
+    </nav>
+  </footer>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6d8a2a62b01348219fd74fbf5def54e3"}'></script>
 </body>
 </html>

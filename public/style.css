@@ -55,7 +55,14 @@ video { display: block; width: 100%; max-height: 25rem; background: #10131a; bor
 article { border: 1px solid var(--line); border-radius: .9rem; padding: 1.15rem; background: #171c25; }
 article h3 { font-size: 1rem; margin: 0 0 .45rem; color: var(--accent); }
 article p { line-height: 1.65; margin: 0; color: var(--muted); }
+.faq { max-width: 47rem; margin-inline: auto; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 1px solid var(--line); }
+.faq summary { padding: .9rem .35rem; cursor: pointer; font-weight: 700; }
+.faq summary::marker { color: var(--accent); }
+.faq p { color: var(--muted); line-height: 1.65; margin: 0; padding: 0 .35rem 1rem; }
 .footer { border-top: 1px solid var(--line); padding-block: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .875rem; color: var(--muted); }
+.footer-links { display: flex; flex-wrap: wrap; gap: .8rem; }
 @media (max-width: 39rem) {
   .brand { font-size: 1rem; gap: .4rem; }
   .form-row { flex-direction: column; }
