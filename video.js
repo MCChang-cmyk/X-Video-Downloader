@@ -74,26 +74,45 @@ async function lookupAlternate(id, signal) {
   };
 }
 
-async function lookup(id, signal) {
-  const response = await fetchPost('https://api.fxtwitter.com/status/' + id, signal);
+async function lookupPrimary(id, signal) {
+  let response;
+  try {
+    response = await fetchPost('https://api.fxtwitter.com/status/' + id, signal);
+  } catch {
+    signal.throwIfAborted();
+    return null;
+  }
   if ([401, 403, 410].includes(response.status)) {
     await response.body?.cancel();
     throw new ApiError(404, 'The video source reported that this post is restricted or unavailable.');
   }
-  if (!response.ok && response.status !== 404) {
+  if ([404, 408, 429].includes(response.status) || response.status >= 500) {
+    await response.body?.cancel();
+    return null;
+  }
+  if (!response.ok) {
     await response.body?.cancel();
     throw new ApiError(502, 'The video source is temporarily unavailable. Please try again later.');
   }
   let tweet;
-  let source = 'fx';
-  if (response.status === 404) {
-    await response.body?.cancel();
-    tweet = await lookupAlternate(id, signal);
-    source = 'vx';
-  } else {
+  try {
     ({ tweet } = await response.json());
+  } catch {
+    signal.throwIfAborted();
+    return null;
   }
   if (!tweet) throw new ApiError(404, 'The video source could not retrieve this post.');
+  return tweet;
+}
+
+async function lookup(id, signal, expectedSource) {
+  const primary = await lookupPrimary(id, signal);
+  signal.throwIfAborted();
+  if (!primary && expectedSource === 'fx') {
+    throw new ApiError(409, 'The source for this video changed. Find videos for the post again.');
+  }
+  const source = primary && expectedSource !== 'vx' ? 'fx' : 'vx';
+  const tweet = source === 'fx' ? primary : await lookupAlternate(id, signal);
   const sources = tweet.media?.videos?.length ? tweet.media.videos : tweet.quote?.media?.videos;
   const videos = (sources ?? []).slice(0, 4).flatMap((video, index) => {
     const formats = new Map();
@@ -113,10 +132,7 @@ async function lookup(id, signal) {
 }
 
 async function download(id, clip, variant, expectedSource, signal) {
-  const { videos, source } = await lookup(id, signal);
-  if (source !== expectedSource) {
-    throw new ApiError(409, 'The source for this video changed. Find videos for the post again.');
-  }
+  const { videos } = await lookup(id, signal, expectedSource);
   const selected = videos.find(video => video.index === clip)?.variants[variant];
   if (!selected) throw new ApiError(404, 'This video version is unavailable. Find videos for the post again.');
   const upstream = await fetch(selected.url, {

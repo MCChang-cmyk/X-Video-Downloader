@@ -37,7 +37,7 @@ Wrangler prints the public `workers.dev` URL after deployment.
 
 ## Video source
 
-X Video Downloader looks up the post ID with FxTwitter. If FxTwitter reports that a post was not found, the service tries VXTwitter. Downloadable MP4s are streamed from the X media CDN. Available resolutions depend on the source. Animated clips are supported when X provides them as MP4s. The site shows an error if the post is unavailable, has no downloadable MP4, or the video source cannot be reached.
+X Video Downloader looks up the post ID with FxTwitter. The service tries VXTwitter when FxTwitter cannot find the post, times out, or encounters a temporary service or connection error. Downloadable MP4s are streamed from the X media CDN. Available resolutions depend on the source. Animated clips are supported when X provides them as MP4s. The site shows an error if the post is unavailable, has no downloadable MP4, or the video source cannot be reached.
 
 The previous `clipdock.clipdock.workers.dev` address is served by a separate
 redirect Worker. Its deployment command is
